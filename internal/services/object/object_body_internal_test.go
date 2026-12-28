@@ -91,7 +91,7 @@ func TestObjectBodyContentAndFile(t *testing.T) {
 // TestObjectBodyChanged checks that an update uploads the object again when its content changes, from whichever
 // argument it comes, and only then.
 func TestObjectBodyChanged(t *testing.T) {
-	old := map[string]any{
+	initialConfig := map[string]any{
 		"bucket":         "bucket",
 		"key":            "key",
 		"content_base64": base64.StdEncoding.EncodeToString([]byte("old")),
@@ -100,7 +100,7 @@ func TestObjectBodyChanged(t *testing.T) {
 	}
 	state := &terraform.InstanceState{ID: "fr-par/bucket/key", Attributes: map[string]string{}}
 
-	for k, v := range old {
+	for k, v := range initialConfig {
 		state.Attributes[k] = v.(string)
 	}
 
@@ -114,7 +114,7 @@ func TestObjectBodyChanged(t *testing.T) {
 		"hash":                   {"hash", "new-hash", true},
 		"content_type":           {"content_type", "application/json", false},
 	} {
-		config := maps.Clone(old)
+		config := maps.Clone(initialConfig)
 
 		config[change.key] = change.value
 
